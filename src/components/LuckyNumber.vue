@@ -1,9 +1,9 @@
 <template>
-  <div class="float-end">
-    <button class="btn btn-outline-danger" @click="generateLuckyNumber()">
+  <div class="">
+    <button class="btn btn-danger text-black" @click="generateLuckyNumber()">
       <span v-if="luckyNumber === 0"
         >Generate Lucky Number <br />
-        Range(1-{{ maxNumber }})</span
+        Range(1-100)</span
       >
       <span v-else
         >Lucky Number: {{ luckyNumber }} <br />
@@ -13,13 +13,11 @@
   </div>
 </template>
 <script setup>
-import { inject, ref } from "vue";
+import { ref } from "vue";
 let luckyNumber = ref(0);
 
-const maxNumber = inject("maxLuckyNumber")
-
 function generateLuckyNumber() {
-  luckyNumber.value = Math.floor(Math.random() * maxNumber.value);
+  luckyNumber.value = Math.floor(Math.random() * 100);
   console.log(luckyNumber.value);
 }
 </script>
